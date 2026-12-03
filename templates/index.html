@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Meme Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .docker-badge {
+            background-color: #0db7ed;
+            color: #11111b;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #313244;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        input[type="text"], input[type="file"] {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #45475a;
+            background-color: #1e1e2e;
+            color: white;
+        }
+        button {
+            background-color: #a6e3a1;
+            color: #11111b;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #94e2d5; }
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 3px solid #cdd6f4;
+        }
+    </style>
+</head>
+<body>
+    <div class="docker-badge">
+        🐳 Teče v Docker kontejnerju (ID: {{ container_id }})
+    </div>
+    
+    <div class="card">
+        <h1>🔥 Meme Generator 🔥</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required><br>
+            <input type="text" name="top_text" placeholder="Zgornji tekst (npr. KO KODA DELA V PRVO)"><br>
+            <input type="text" name="bottom_text" placeholder="Spodnji tekst (npr. AMPAK NE VEŠ ZAKAJ)"><br>
+            <button type="submit">Generiraj Meme</button>
+        </form>
+
+        {% if meme_data %}
+            <h2>Tvoj sveži meme:</h2>
+            <img src="data:image/jpeg;base64,{{ meme_data }}" alt="Generiran Meme">
+        {% endif %}
+    </div>
+</body>
+</html>
